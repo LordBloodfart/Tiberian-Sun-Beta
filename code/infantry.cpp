@@ -175,7 +175,7 @@ DoStruct const InfantryClass::MasterDoControls[DO_COUNT] = {
 	{false,	false,	false,	1},	// DO_FIRE_DEATH
 	{true,	true,	false,	1},	/// DO_HOVER
 	{true,	true,	false,	1},	/// DO_FLY
-	{true,	true,	false,	1},	/// DO_TUMBLE
+	{false,	true,	false,	1},	/// DO_TUMBLE
 	{true,	true,	false,	1},	/// DO_FIREFLY
 	{false,	false,	true,	3},	/// DO_STRUGGLE
 };
@@ -1423,15 +1423,31 @@ void InfantryClass::AI(void)
 		return;
 	}
 
-	// A tumbling jumpjet is removed where it lands.
-	if (Doing == DO_TUMBLE && Strength <= 0 && !IsFalling) {
-		if (Map[Get_Coord()].Land_Type() == LAND_WATER && !IsOnBridge) {
+	// A tumbling jumpjet does nothing else until it is removed, so no order or animation can revive it.
+	if (Doing == DO_TUMBLE && Strength <= 0) {
+		int const count = Class->DoControls[DO_TUMBLE].Count;
+		// The last six frames of the retail sequence are the impact and the spreading blood.
+		int const falling = count > 6 ? count - 6 : count;
+
+		if (IsFalling) {
+			if (Fetch_Stage() >= falling) {
+				Set_Stage(0);
+			}
+		} else if (Map[Get_Coord()].Land_Type() == LAND_WATER && !IsOnBridge) {
 			new AnimClass(Rule->Wake, PositionCoord);
 			new AnimClass(Rule->SplashList[0], PositionCoord + Coord(0,0,3));
-		} else {
-			new AnimClass(Rule->InfantryExplode, PositionCoord);
+			Delete_Me();
+			return;
+		} else if (Fetch_Stage() < falling) {
+			Set_Stage(falling);
+			Set_Rate(4);
+		} else if (Fetch_Stage() >= count) {
+			new AnimClass(Rule->DeadBodies.Pick(Scen->RandomNumber), Center_Coord());
+			Delete_Me();
+			return;
 		}
-		Delete_Me();
+
+		Mark(MARK_CHANGE);
 		return;
 	}
 

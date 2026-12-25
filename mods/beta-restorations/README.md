@@ -18,7 +18,7 @@ Neither change shows how a particular beta build behaved.
 
 | Check | Expected |
 | --- | --- |
-| Shoot down a flying Jump Jet | It falls with the tumbling frames, then explodes where it lands. |
+| Shoot down a flying Jump Jet | It tumbles until it hits the ground, and only then the blood pool spreads. It does not get up or fly again. |
 | Shoot one down over water | It splashes. |
 | Kill a Jump Jet on the ground | It explodes at once, as in the stock game. |
 | Build the GDI radar on a temperate map | Two round sockets appear during construction. |
