@@ -1926,9 +1926,14 @@ bool BuildingClass::Unlimbo(Coord const & coord, Dir256 dir)
 				if (levels == -1) {
 					levels = 1;
 				}
-				char * anim = building->Class->AnimData[building->UpgradeLevel].Anim;
-				if (stricmp(anim, Class->GraphicName) != 0) {
-					strncpy(anim, Class->GraphicName, sizeof(building->Class->AnimData[0].Anim));
+				if (Class->PowersUpToLevel == -1) {
+					// Set before Add_Upgrade, which starts the plug-in's animation from this slot.
+					building->Upgrades[building->UpgradeLevel] = Class;
+				} else {
+					char * anim = building->Class->AnimData[building->UpgradeLevel].Anim;
+					if (stricmp(anim, Class->GraphicName) != 0) {
+						strncpy(anim, Class->GraphicName, sizeof(building->Class->AnimData[0].Anim));
+					}
 				}
 				while (levels) {
 					building->Add_Upgrade();
@@ -8028,6 +8033,9 @@ void BuildingClass::Begin_Anim(BAnimType anim, bool damaged, int delay)
 	char const * name = NULL;
 	if (damaged) {
 		name = Class->AnimData[anim].AnimDamaged ;
+	} else if (anim < UpgradeLevel && Upgrades[anim] != NULL && Upgrades[anim]->PowersUpToLevel == -1) {
+		// Buildings of one type can hold different plug-ins in the same slot.
+		name = Upgrades[anim]->GraphicName;
 	} else {
 		name = Class->AnimData[anim].Anim;
 	}
