@@ -1,6 +1,6 @@
 # Beta restorations (not yet played through)
 
-Three opt-in additions built from material that survives in the retail game.
+Four opt-in changes built from material that survives in the retail game.
 
 | Addition | Retail evidence | What it needs |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Three opt-in additions built from material that survives in the retail game.
 | A second GDI radar with two plug sockets | `GTCOMMMK.SHP` construction sequence with two round sockets | Settings and a sprite built from your game |
 
 | The GDI Mammoth Tank can be built | Retail `RULES.INI` defines `4TNK` with `TechLevel=-1`, and its voxel model ships | Settings |
+| Fire spreads through forests | Westwood's postmortem describes burning through a forest to reach a base | Settings |
 
 None shows how a particular beta build behaved.
 
@@ -38,6 +39,7 @@ The socketed radar (`GACOMM`) is a new building with its own three plug-ins. It 
 | Fire the Hunter Seeker with a plug-in on the Socketed Radar | It launches from the radar. |
 | Play against a GDI computer player | It builds the Socketed Radar, then Seeker Control and the Ion Cannon Uplink. |
 | Build a War Factory and a Tech Center | The Mammoth Tank is offered, fires both weapons and repairs itself. |
+| Set one tree alight in a dense forest | The fire reaches every tree that touches a burning one, diagonals included. It does not cross an empty cell. |
 | Own only the Socketed Radar | The Tech Center and other radar-dependent items are available. |
 | Sell the Socketed Radar with two plug-ins | No crash. |
 
@@ -49,4 +51,5 @@ The socketed radar (`GACOMM`) is a new building with its own three plug-ins. It 
 - Campaign missions can no longer build the stock radar or Upgrade Center. A mission that requires one of those two buildings may not finish.
 - Items that needed the GDI radar now also accept a captured Nod radar.
 - No snow version of the socketed art was found, so test on temperate maps.
+- A burning tree that is destroyed before its first attempt to spread, about 100 game frames on average, lights nothing.
 - The Mammoth Tank has no build icon in the game files, so expect a placeholder.
