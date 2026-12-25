@@ -1,6 +1,6 @@
 # Beta restorations (not yet played through)
 
-Three opt-in additions built from material that survives in the retail game.
+Four opt-in additions built from material that survives in the retail game.
 
 | Addition | Retail evidence | What it needs |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Three opt-in additions built from material that survives in the retail game.
 | A second GDI radar with two plug sockets | `GTCOMMMK.SHP` construction sequence with two round sockets | Settings and a sprite built from your game |
 
 | The GDI Mammoth Tank can be built | Retail `RULES.INI` defines `4TNK` with `TechLevel=-1`, and its voxel model ships | Settings |
+| Units are picked for a dropship before a mission | Westwood's postmortem reports the screen was played and cut; GDI2A, GDI3A, GDI3B and GDI4A keep unit lists and limits | This fork's engine and missions built from your game |
 
 None shows how a particular beta build behaved.
 
@@ -24,6 +25,24 @@ The socketed radar (`GACOMM`) is a new building with its own three plug-ins. It 
    ```
 
    This writes `ECACHE99.MIX`. It holds game art, so do not share or commit it.
+
+## Dropship missions
+
+Build the four missions into your test folder:
+
+```powershell
+python -I make_dropships.py "<your game folder>" "<your test folder>"
+```
+
+The files are game data, so do not share or commit them. Start `GDI2A.MAP` as a single mission. After the briefing, pick up to five units; they arrive by dropship ten seconds into the mission.
+
+The retail missions supply the unit lists and limits. One dropship, 5,000 credits, the delivery time and the landing point are this mod's choices.
+
+| Check | Expected |
+| --- | --- |
+| Start the mission | The loadout screen opens with the mission's unit list. |
+| Pick five of a limited unit | All five are delivered. |
+| Wait ten seconds | A dropship lands near the starting view and unloads them. |
 
 ## Test in a skirmish
 
