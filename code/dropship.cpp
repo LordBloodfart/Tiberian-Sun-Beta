@@ -1035,12 +1035,7 @@ void Dropship_Screen(void)
 		}
 	}
 
-	// The screen has counted each selection against its limit, and Add counts it again.
 	for (i = 0; i < selections.Count(); ++i) {
-		int usage_index = DropshipLoadoutClass::Get_Allowable_Index(selections[i]);
-		if (usage_index != -1) {
-			Scen->AllowableUnitCounts[usage_index]--;
-		}
 		PlayerPtr->DropshipLoadouts[i / SLOT_PER_DROPSHIP].Add(selections[i]);
 	}
 
