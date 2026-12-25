@@ -1,13 +1,15 @@
 # Beta restorations (not yet played through)
 
-Two opt-in additions built from material that survives in the retail game.
+Three opt-in additions built from material that survives in the retail game.
 
 | Addition | Retail evidence | What it needs |
 | --- | --- | --- |
 | Jump Jet Infantry tumble as they die | `ART.INI` defines `Tumble=436,15,0` for the Jump Jet | This fork's engine |
 | A second GDI radar with two plug sockets | `GTCOMMMK.SHP` construction sequence with two round sockets | Settings and a sprite built from your game |
 
-Neither shows how a particular beta build behaved.
+| The GDI Mammoth Tank can be built | Retail `RULES.INI` defines `4TNK` with `TechLevel=-1`, and its voxel model ships | Settings |
+
+None shows how a particular beta build behaved.
 
 The socketed radar (`GACOMM`) is a new building with its own three plug-ins. It replaces the stock GDI radar and the Upgrade Center, which can no longer be built. Ones already placed on a map still work, but the Upgrade Center takes no new plug-ins.
 
@@ -35,6 +37,7 @@ The socketed radar (`GACOMM`) is a new building with its own three plug-ins. It 
 | Open the GDI build list | The stock radar and Upgrade Center are not offered. |
 | Fire the Hunter Seeker with a plug-in on the Socketed Radar | It launches from the radar. |
 | Play against a GDI computer player | It builds the Socketed Radar, then Seeker Control and the Ion Cannon Uplink. |
+| Build a War Factory and a Tech Center | The Mammoth Tank is offered, fires both weapons and repairs itself. |
 | Own only the Socketed Radar | The Tech Center and other radar-dependent items are available. |
 | Sell the Socketed Radar with two plug-ins | No crash. |
 
@@ -46,3 +49,4 @@ The socketed radar (`GACOMM`) is a new building with its own three plug-ins. It 
 - Campaign missions can no longer build the stock radar or Upgrade Center. A mission that requires one of those two buildings may not finish.
 - Items that needed the GDI radar now also accept a captured Nod radar.
 - No snow version of the socketed art was found, so test on temperate maps.
+- The Mammoth Tank has no build icon in the game files, so expect a placeholder.
