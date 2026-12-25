@@ -160,6 +160,9 @@ class InfantryTypeClass : public TechnoTypeClass
 		 */
 		bool IsJumpJet;
 
+		// A jumpjet killed in the air plays its Tumble sequence while it falls.
+		bool IsTumbleDeath;
+
 		/*
 		 * If this infantry type shrugs off webbing weapons, then this flag will be true.
 		 * Everyone else is snared in place and struggles for as long as the warhead specifies.

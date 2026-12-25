@@ -39,4 +39,4 @@ A jumpjet is found by the flying-object passes of a [threat scan](/systems/targe
 
 An explosion whose center is above ground level includes any jumpjet within one cell of that center among the objects it damages, as it does aircraft. This is how a shot fired into the air reaches it.
 
-A killed jumpjet plays `[AudioVisual] InfantryExplode` at its position and is removed at once, with no death animation and no corpse. A jumpjet that falls from a height into water leaves a wake and a splash instead.
+Unless [`TumbleDeath=yes`](/keys/tumbledeath/) applies, a killed jumpjet plays `[AudioVisual] InfantryExplode` at its position and is removed at once, with no death animation and no corpse. A jumpjet that falls from a height into water leaves a wake and a splash instead.

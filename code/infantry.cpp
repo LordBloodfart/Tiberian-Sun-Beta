@@ -414,6 +414,7 @@ ResultType InfantryClass::Take_Damage(int & damage, int distance, WarheadTypeCla
 		Kill_Cargo(source);
 
 		bool delthis = false;
+		bool const tumbles = Class->IsJumpJet && Class->IsTumbleDeath && HeightAGL > 10 && Class->DoControls[DO_TUMBLE].Count > 0;
 		if (forced && Class->IsCyborg) {
 			delthis = true;
 			if (IsToExplode) {
@@ -428,6 +429,10 @@ ResultType InfantryClass::Take_Damage(int & damage, int distance, WarheadTypeCla
 		} else if (Class->IsCyborg && IsProne) {
 			new AnimClass(Rule->InfantryExplode, PositionCoord);
 			delthis = true;
+		} else if (tumbles) {
+			Do_Action(DO_TUMBLE, true);
+			Riser = Coord(0, 0, 0);
+			Fall_From_Height();
 		} else if (Class->IsJumpJet) {
 			new AnimClass(Rule->InfantryExplode, PositionCoord);
 			delthis = true;
@@ -1415,6 +1420,18 @@ void InfantryClass::AI(void)
 	BASECLASS::AI();
 
 	if (!IsActive) {
+		return;
+	}
+
+	// A tumbling jumpjet is removed where it lands.
+	if (Doing == DO_TUMBLE && Strength <= 0 && !IsFalling) {
+		if (Map[Get_Coord()].Land_Type() == LAND_WATER && !IsOnBridge) {
+			new AnimClass(Rule->Wake, PositionCoord);
+			new AnimClass(Rule->SplashList[0], PositionCoord + Coord(0,0,3));
+		} else {
+			new AnimClass(Rule->InfantryExplode, PositionCoord);
+		}
+		Delete_Me();
 		return;
 	}
 

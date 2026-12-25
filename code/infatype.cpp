@@ -96,6 +96,7 @@ InfantryTypeClass::InfantryTypeClass(char const * ininame) :
 	IsVehicleThief(false),
 	IsDoggie(false),
 	IsJumpJet(false),
+	IsTumbleDeath(false),
 	IsWebImmune(false),
 	HeapID(INFANTRY_NONE),
 	Pip(PIP_GREEN),
@@ -365,6 +366,7 @@ bool InfantryTypeClass::Read_INI(CCINIClass const & ini)
 		IsVehicleThief = ini.Get_Bool(Name(), "VehicleThief", IsVehicleThief);
 		IsDoggie = ini.Get_Bool(Name(), "Doggie", IsDoggie);
 		IsJumpJet = ini.Get_Bool(Name(), "JumpJet", IsJumpJet);
+		IsTumbleDeath = ini.Get_Bool(Name(), "TumbleDeath", IsTumbleDeath);
 		if (IsBomber) IsCapture = true;
 		if (IsEngineer) IsCapture = true;
 		IsWebImmune = ini.Get_Bool(Name(), "IsWebImmune", IsWebImmune);
@@ -460,6 +462,7 @@ void InfantryTypeClass::Compute_CRC(CRCEngine & crc) const
 	crc(IsVehicleThief);
 	crc(IsDoggie);
 	crc(IsJumpJet);
+	crc(IsTumbleDeath);
 	crc(IsWebImmune);
 }
 
@@ -513,6 +516,7 @@ void InfantryTypeClass::Serialize(SaveStreamClass & stream)
 	stream.Serialize(IsVehicleThief);
 	stream.Serialize(IsDoggie);
 	stream.Serialize(IsJumpJet);
+	stream.Serialize(IsTumbleDeath);
 	stream.Serialize(IsWebImmune);
 }
 
