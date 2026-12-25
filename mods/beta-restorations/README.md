@@ -9,7 +9,7 @@ Two opt-in additions built from material that survives in the retail game.
 
 Neither shows how a particular beta build behaved.
 
-The socketed radar (`GACOMM`) is a new building with its own three plug-ins. The stock radar, the Upgrade Center and its plug-ins keep their settings.
+The socketed radar (`GACOMM`) is a new building with its own three plug-ins. It replaces the stock GDI radar and the Upgrade Center, which can no longer be built. Ones already placed on a map still work, but the Upgrade Center takes no new plug-ins.
 
 ## Apply
 
@@ -32,7 +32,9 @@ The socketed radar (`GACOMM`) is a new building with its own three plug-ins. The
 | Kill a Jump Jet on the ground | It dies at once, as in the stock game. |
 | Build the Socketed Radar on a temperate map | Two round sockets appear during construction and stay. |
 | Place two plug-ins on it | Both sit on the sockets, draw power and grant their superweapon. A third is refused. |
-| Build the stock radar | It looks and behaves as before and accepts no plug-ins. |
+| Open the GDI build list | The stock radar and Upgrade Center are not offered. |
+| Fire the Hunter Seeker with a plug-in on the Socketed Radar | It launches from the radar. |
+| Play against a GDI computer player | It builds the Socketed Radar, then Seeker Control and the Ion Cannon Uplink. |
 | Own only the Socketed Radar | The Tech Center and other radar-dependent items are available. |
 | Sell the Socketed Radar with two plug-ins | No crash. |
 
@@ -40,6 +42,7 @@ The socketed radar (`GACOMM`) is a new building with its own three plug-ins. The
 
 - The plug-in positions were measured from the sprites and may need adjusting in game.
 - The new plug-ins use the same build icons as the Upgrade Center's.
-- The computer player does not build the Socketed Radar.
+- The computer player never builds the Drop Pod Node, because it has three plug-ins and two sockets.
+- Campaign missions can no longer build the stock radar or Upgrade Center. A mission that requires one of those two buildings may not finish.
 - Items that needed the GDI radar now also accept a captured Nod radar.
 - No snow version of the socketed art was found, so test on temperate maps.
